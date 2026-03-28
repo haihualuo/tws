@@ -1,0 +1,67 @@
+# ============================================================================
+# IBKR Margin Analyzer - Example Portfolio Configuration
+# ============================================================================
+#
+# Section 1: real_positions
+#   Your current real-life positions. The script will verify these against
+#   your actual IBKR account and use them as the baseline for margin calc.
+#
+# Section 2: what_if_positions
+#   Hypothetical positions to add ON TOP of your real positions.
+#   The script calculates the new maintenance margin with these added.
+#
+# Position format:
+#   - type: "stock" or "protective_put"
+#   - ticker: stock/ETF symbol (e.g., TSLA, SPY, AAPL)
+#   - count: number of shares (for stock) or contracts (for protective_put)
+#
+# For protective_put, you must also specify:
+#   - strike: put strike price
+#   - expiry: expiration date in YYYY-MM-DD format
+#
+# ============================================================================
+
+connection:
+  host: "127.0.0.1"
+  port: 7497            # 7497 = paper, 7496 = live
+  client_id: 10
+  # account_id: "UXXXXXXX"  # optional — auto-detected if only one account
+
+# --------------------------------------------------------------------------
+# Section 1: Your real positions
+# --------------------------------------------------------------------------
+real_positions:
+  - type: stock
+    ticker: MSFT
+    count: 200
+  - type: stock
+    ticker: GOOG
+    count: 150
+  - type: stock
+    ticker: SPY
+    count: 500
+
+# --------------------------------------------------------------------------
+# Section 2: What-if positions (added on top of real positions)
+# --------------------------------------------------------------------------
+what_if_positions:
+  # What if I buy 3 protective puts on SPY?
+  - type: protective_put
+    ticker: SPY
+    count: 3
+    strike: 500
+    expiry: "2027-06-18"
+
+  # What if I transfer in some NVDA?
+  - type: stock
+    ticker: NVDA
+    count: 100
+
+  # Compare different amounts of GOOG
+  - type: stock
+    ticker: GOOG
+    count: 50
+
+  - type: stock
+    ticker: GOOG
+    count: 200
